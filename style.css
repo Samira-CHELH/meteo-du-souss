@@ -1,0 +1,393 @@
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.28);
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.78);
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-image: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80");
+  transition: background-image 0.5s ease;
+}
+
+.overlay {
+  min-height: 100vh;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.55));
+  padding: 24px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* الزجاج الضبابي */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+}
+
+.glass-pill {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+}
+
+/* الشريط العلوي */
+.top-bar {
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.city-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.city-btn,
+.search-form button,
+.bg-btn {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text-main);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.city-btn:hover,
+.search-form button:hover,
+.bg-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.search-form {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  max-width: 340px;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  outline: none;
+}
+
+.search-form input::placeholder {
+  color: var(--text-muted);
+}
+
+/* الحالة */
+.status {
+  min-height: 18px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  padding: 0 8px;
+}
+
+.status.error {
+  color: #fecaca;
+  font-weight: 600;
+}
+
+/* البطاقة الرئيسية */
+.main-card {
+  padding: 28px 32px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 12px;
+}
+
+.location-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.location-row h1 {
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+
+.fav-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #fda4af;
+  cursor: pointer;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.time-box {
+  text-align: right;
+}
+
+.local-time {
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.card-body {
+  display: grid;
+  grid-template-columns: 1fr 1px 1.35fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.divider {
+  width: 1px;
+  height: 100%;
+  min-height: 180px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.main-temp-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.big-icon {
+  font-size: 4.5rem;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.condition {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.big-temp {
+  font-size: 4.2rem;
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 4px 0;
+}
+
+.feels-like {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.details-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sun-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.detail-icon {
+  font-size: 1.5rem;
+}
+
+.detail-item strong {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.detail-item span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.line-sep {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.metrics-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.metric strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.metric span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* شريط التوقعات */
+.forecast-strip {
+  padding: 20px 18px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  text-align: center;
+}
+
+.forecast-day-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.f-day {
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.f-date {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.f-icon {
+  font-size: 2rem;
+  margin: 4px 0;
+}
+
+.f-max {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.f-min {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* أسفل الصفحة */
+.bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.favorites-wrap {
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.fav-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.favorites-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fav-chip {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.empty-msg {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 720px) {
+  .card-body {
+    grid-template-columns: 1fr;
+  }
+  .divider {
+    width: 100%;
+    height: 1px;
+    min-height: 1px;
+  }
+  .main-temp-col {
+    align-items: center;
+    text-align: center;
+  }
+  .forecast-strip {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-card {
+    padding: 20px;
+  }
+  .forecast-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .search-form {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Météo de Souss</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="overlay">
+    <main class="app">
+      <h1 class="page-title">Météo de Souss</h1>
+
+      <header class="top-bar glass-pill">
+        <div class="city-buttons">
+          <button type="button" class="city-btn" data-city="Agadir" data-lat="30.4278" data-lon="-9.5981">Agadir</button>
+          <button type="button" class="city-btn" data-city="Inezgane" data-lat="30.3554" data-lon="-9.5368">Inezgane</button>
+          <button type="button" class="city-btn" data-city="Tiznit" data-lat="29.6974" data-lon="-9.7316">Tiznit</button>
+        </div>
+
+        <form id="search-form" class="search-form">
+          <input type="text" id="search-input" placeholder="Recherche une ville..." required />
+          <button type="submit">Entrer</button>
+        </form>
+      </header>
+
+      <p id="status" class="status" aria-live="polite"></p>
+
+      <section class="glass-card main-card">
+        <div class="card-header">
+          <div>
+            <div class="location-row">
+              <h2 id="city-title">📍 Belfaa, Maroc</h2>
+              <button type="button" id="fav-btn" class="fav-btn" title="Ajouter aux favoris">♡</button>
+            </div>
+            <p id="current-date" class="subtitle">—</p>
+          </div>
+          <div class="time-box">
+            <div id="local-time" class="local-time">--:--</div>
+            <div class="subtitle">LOCAL TIME</div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="main-temp-col">
+            <div id="weather-icon" class="big-icon">☀️</div>
+            <div id="condition-text" class="condition">—</div>
+            <div id="temperature" class="big-temp">--°C</div>
+            <div id="feels-like" class="feels-like">Feels like --°C</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="details-col">
+            <div class="sun-row">
+              <div class="detail-item">
+                <span class="detail-icon">🌅</span>
+                <div>
+                  <strong id="sunrise">--:--</strong>
+                  <span>Sunrise</span>
+                </div>
+              </div>
+              <div class="detail-item">
+                <span class="detail-icon">🌇</span>
+                <div>
+                  <strong id="sunset">--:--</strong>
+                  <span>Sunset</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="line-sep"></div>
+
+            <div class="day-length-row">
+              <div class="detail-item">
+                <span class="detail-icon">☀️</span>
+                <div>
+                  <strong id="day-length">--h --m</strong>
+                  <span>Day length</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="line-sep"></div>
+
+            <div class="metrics-row">
+              <div class="metric">
+                <strong id="rain-chance">💧 --%</strong>
+                <span>Rain chance</span>
+              </div>
+              <div class="metric">
+                <strong id="humidity">💦 --%</strong>
+                <span>Humidity</span>
+              </div>
+              <div class="metric">
+                <strong id="wind">💨 -- km/h</strong>
+                <span>Wind speed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="forecast-list" class="glass-card forecast-strip"></section>
+
+      <footer class="bottom-bar">
+        <div class="favorites-wrap glass-pill">
+          <span class="fav-label">Favorie ♡</span>
+          <div id="favorites-list" class="favorites-list">
+            <span class="empty-msg">Aucune ville</span>
+          </div>
+        </div>
+        <button type="button" id="bg-btn" class="bg-btn">Changer fond</button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
